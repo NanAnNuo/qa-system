@@ -1,0 +1,473 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1200</width>
+    <height>654</height>
+   </rect>
+  </property>
+  <property name="minimumSize">
+   <size>
+    <width>1200</width>
+    <height>0</height>
+   </size>
+  </property>
+  <property name="windowTitle">
+   <string>智能问答系统</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">QMainWindow {  
+   
+	background-image: url(resources/true.jpg);
+   background-color: rgba(255, 255, 255, 128);
+}</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <property name="enabled">
+    <bool>true</bool>
+   </property>
+   <property name="styleSheet">
+    <string notr="true">QWidget#centralwidget {  /* 针对中央部件 */
+    background: transparent;  /* 透明背景 */
+    /* 或继承父窗口背景：background: inherit; */
+}</string>
+   </property>
+   <layout class="QVBoxLayout" name="verticalLayout" stretch="0,0,0">
+    <property name="spacing">
+     <number>10</number>
+    </property>
+    <property name="leftMargin">
+     <number>10</number>
+    </property>
+    <property name="topMargin">
+     <number>10</number>
+    </property>
+    <property name="rightMargin">
+     <number>10</number>
+    </property>
+    <property name="bottomMargin">
+     <number>10</number>
+    </property>
+    <item>
+     <widget class="QTextEdit" name="dialog_display">
+      <property name="enabled">
+       <bool>true</bool>
+      </property>
+      <property name="minimumSize">
+       <size>
+        <width>600</width>
+        <height>400</height>
+       </size>
+      </property>
+      <property name="font">
+       <font>
+        <family>SimSun-ExtB</family>
+        <pointsize>10</pointsize>
+       </font>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QTextEdit {
+	/* 样式表中引用示例（背景图片） */
+
+    
+    
+	
+	
+	
+	background-color: qlineargradient(spread:pad, x1:0, y1:0, x2:1, y2:1, stop:0.5 rgba(109, 191, 250, 248), stop:1 rgba(255, 255, 255, 255));
+}</string>
+      </property>
+      <property name="readOnly">
+       <bool>true</bool>
+      </property>
+     </widget>
+    </item>
+    <item>
+     <widget class="QLabel" name="status_label">
+      <property name="minimumSize">
+       <size>
+        <width>20</width>
+        <height>40</height>
+       </size>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QLabel#status_label {
+    background-color: #e6f7ff; /* 浅蓝背景（正常状态） */
+    color: #0066cc; /* 深蓝色文字 */
+    border: 1px solid #99ccff; /* 浅蓝边框 */
+    border-radius: 8px; /* 圆角，弱化棱角 */
+    padding: 5px 10px; /* 内边距，避免文字贴边 */
+    font-family: &quot;Microsoft YaHei&quot;, &quot;PingFang SC&quot;, sans-serif; /* 适配中文的字体 */
+    font-size: 12px; /* 字体大小 */
+    text-align: center; /* 文字居中 */
+}
+
+/* 警告状态（如“API初始化中...”） */
+QLabel#status_label[state=&quot;warning&quot;] {
+    background-color: #fff7e6;
+    color: #e67e22;
+    border: 1px solid #fad4a9;
+}
+
+/* 错误状态（如“API密钥无效”） */
+QLabel#status_label[state=&quot;error&quot;] {
+    background-color: #ffe6e6;
+    color: #cc0000;
+    border: 1px solid #faa9a9;
+}
+
+/* 成功状态（如“API连接成功”） */
+QLabel#status_label[state=&quot;success&quot;] {
+    background-color: #e6ffe6;
+    color: #009933;
+    border: 1px solid #a9faa9;
+}</string>
+      </property>
+      <property name="text">
+       <string/>
+      </property>
+     </widget>
+    </item>
+    <item>
+     <widget class="QWidget" name="widget" native="true">
+      <property name="sizePolicy">
+       <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+        <horstretch>0</horstretch>
+        <verstretch>0</verstretch>
+       </sizepolicy>
+      </property>
+      <property name="minimumSize">
+       <size>
+        <width>150</width>
+        <height>120</height>
+       </size>
+      </property>
+      <layout class="QGridLayout" name="gridLayout">
+       <item row="0" column="0">
+        <widget class="QTextEdit" name="input_edit">
+         <property name="minimumSize">
+          <size>
+           <width>800</width>
+           <height>100</height>
+          </size>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">QTextEdit {
+    
+    
+	
+	
+	background-color: rgb(207, 246, 255);
+    
+}
+QTextEdit:focus {
+    
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+}</string>
+         </property>
+         <property name="placeholderText">
+          <string>请输入问题...Ctrl+回车发送</string>
+         </property>
+        </widget>
+       </item>
+       <item row="0" column="3">
+        <layout class="QFormLayout" name="formLayout">
+         <property name="sizeConstraint">
+          <enum>QLayout::SetNoConstraint</enum>
+         </property>
+         <property name="rowWrapPolicy">
+          <enum>QFormLayout::DontWrapRows</enum>
+         </property>
+         <item row="0" column="1">
+          <widget class="QPushButton" name="tts_btn">
+           <property name="minimumSize">
+            <size>
+             <width>0</width>
+             <height>0</height>
+            </size>
+           </property>
+           <property name="toolTip">
+            <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;关闭语音输出&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+           </property>
+           <property name="styleSheet">
+            <string notr="true">QPushButton {
+    border: none;
+    background-color: transparent;
+    padding: 0px;
+    margin: 0px;
+    width: 60px;  /* 保持正方形 */
+    height: 60px;
+    transition: all 0.2s ease-in-out;
+}
+
+/* 悬停效果 - 增加明显的边框和背景变化 */
+QPushButton:hover {
+    background-color: rgba(64, 158, 255, 0.15);
+    border: 2px solid #409EFF;
+    border-radius: 4px;
+}
+
+/* 点击效果 - 明显的视觉反馈 */
+QPushButton:pressed {
+    background-color: rgba(64, 158, 255, 0.3);
+    border: 2px solid #317AE0;
+    transform: scale(0.96);  /* 明显的缩放效果 */
+}
+
+/* 禁用状态 */
+QPushButton:disabled {
+    opacity: 0.5;
+    filter: grayscale(50%);  /* 增加灰度效果，更明显区分 */
+}</string>
+           </property>
+           <property name="text">
+            <string/>
+           </property>
+           <property name="icon">
+            <iconset>
+             <normaloff>resources/灰色扁平喇叭.jpg</normaloff>
+             <normalon>resources/现代红叉语音图标.jpg</normalon>resources/灰色扁平喇叭.jpg</iconset>
+           </property>
+           <property name="iconSize">
+            <size>
+             <width>50</width>
+             <height>50</height>
+            </size>
+           </property>
+           <property name="checkable">
+            <bool>true</bool>
+           </property>
+           <property name="checked">
+            <bool>false</bool>
+           </property>
+          </widget>
+         </item>
+         <item row="1" column="0">
+          <widget class="QPushButton" name="clear_btn">
+           <property name="minimumSize">
+            <size>
+             <width>0</width>
+             <height>0</height>
+            </size>
+           </property>
+           <property name="toolTip">
+            <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;清空历史记录&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+           </property>
+           <property name="toolTipDuration">
+            <number>-1</number>
+           </property>
+           <property name="styleSheet">
+            <string notr="true">QPushButton {
+    border: none;
+    background-color: transparent;
+    padding: 0px;
+    margin: 0px;
+    width: 60px;  /* 保持正方形 */
+    height: 60px;
+    transition: all 0.2s ease-in-out;
+}
+
+/* 悬停效果 - 增加明显的边框和背景变化 */
+QPushButton:hover {
+    background-color: rgba(64, 158, 255, 0.15);
+    border: 2px solid #409EFF;
+    border-radius: 4px;
+}
+
+/* 点击效果 - 明显的视觉反馈 */
+QPushButton:pressed {
+    background-color: rgba(64, 158, 255, 0.3);
+    border: 2px solid #317AE0;
+    transform: scale(0.96);  /* 明显的缩放效果 */
+}
+
+/* 禁用状态 */
+QPushButton:disabled {
+    opacity: 0.5;
+    filter: grayscale(50%);  /* 增加灰度效果，更明显区分 */
+}</string>
+           </property>
+           <property name="text">
+            <string/>
+           </property>
+           <property name="icon">
+            <iconset>
+             <normaloff>resources/现代清空历史图标.jpg</normaloff>resources/现代清空历史图标.jpg</iconset>
+           </property>
+           <property name="iconSize">
+            <size>
+             <width>50</width>
+             <height>50</height>
+            </size>
+           </property>
+           <property name="checkable">
+            <bool>true</bool>
+           </property>
+          </widget>
+         </item>
+         <item row="1" column="1">
+          <widget class="QPushButton" name="send_btn">
+           <property name="enabled">
+            <bool>true</bool>
+           </property>
+           <property name="minimumSize">
+            <size>
+             <width>5</width>
+             <height>5</height>
+            </size>
+           </property>
+           <property name="toolTip">
+            <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;发送&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+           </property>
+           <property name="styleSheet">
+            <string notr="true">QPushButton {
+    border: none;
+    background-color: transparent;
+    padding: 0px;
+    margin: 0px;
+    width: 60px;  /* 保持正方形 */
+    height: 60px;
+    transition: all 0.2s ease-in-out;
+}
+
+/* 悬停效果 - 增加明显的边框和背景变化 */
+QPushButton:hover {
+    background-color: rgba(64, 158, 255, 0.15);
+    border: 2px solid #409EFF;
+    border-radius: 4px;
+}
+
+/* 点击效果 - 明显的视觉反馈 */
+QPushButton:pressed {
+    background-color: rgba(64, 158, 255, 0.3);
+    border: 2px solid #317AE0;
+    transform: scale(0.96);  /* 明显的缩放效果 */
+}
+
+/* 禁用状态 */
+QPushButton:disabled {
+    opacity: 0.5;
+    filter: grayscale(50%);  /* 增加灰度效果，更明显区分 */
+}</string>
+           </property>
+           <property name="text">
+            <string/>
+           </property>
+           <property name="icon">
+            <iconset>
+             <normaloff>resources/现代蓝箭头发送.jpg</normaloff>resources/现代蓝箭头发送.jpg</iconset>
+           </property>
+           <property name="iconSize">
+            <size>
+             <width>50</width>
+             <height>50</height>
+            </size>
+           </property>
+           <property name="checkable">
+            <bool>true</bool>
+           </property>
+          </widget>
+         </item>
+         <item row="0" column="0">
+          <widget class="QPushButton" name="voice_btn">
+           <property name="enabled">
+            <bool>true</bool>
+           </property>
+           <property name="minimumSize">
+            <size>
+             <width>0</width>
+             <height>0</height>
+            </size>
+           </property>
+           <property name="toolTip">
+            <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;语音输入&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+           </property>
+           <property name="styleSheet">
+            <string notr="true">QPushButton {
+    border: none;
+    background-color: transparent;
+    padding: 0px;
+    margin: 0px;
+    width: 60px;  /* 保持正方形 */
+    height: 60px;
+    transition: all 0.2s ease-in-out;
+}
+
+/* 悬停效果 - 增加明显的边框和背景变化 */
+QPushButton:hover {
+    background-color: rgba(64, 158, 255, 0.15);
+    border: 2px solid #409EFF;
+    border-radius: 4px;
+}
+
+/* 点击效果 - 明显的视觉反馈 */
+QPushButton:pressed {
+    background-color: rgba(64, 158, 255, 0.3);
+    border: 2px solid #317AE0;
+    transform: scale(0.96);  /* 明显的缩放效果 */
+}
+
+/* 禁用状态 */
+QPushButton:disabled {
+    opacity: 0.5;
+    filter: grayscale(50%);  /* 增加灰度效果，更明显区分 */
+}</string>
+           </property>
+           <property name="text">
+            <string/>
+           </property>
+           <property name="icon">
+            <iconset>
+             <normaloff>resources/现代灰麦语音图标.jpg</normaloff>resources/现代灰麦语音图标.jpg</iconset>
+           </property>
+           <property name="iconSize">
+            <size>
+             <width>50</width>
+             <height>50</height>
+            </size>
+           </property>
+           <property name="checkable">
+            <bool>true</bool>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+       <item row="0" column="1">
+        <layout class="QFormLayout" name="formLayout_2"/>
+       </item>
+      </layout>
+     </widget>
+    </item>
+   </layout>
+  </widget>
+  <widget class="QMenuBar" name="menubar">
+   <property name="geometry">
+    <rect>
+     <x>0</x>
+     <y>0</y>
+     <width>1200</width>
+     <height>22</height>
+    </rect>
+   </property>
+  </widget>
+  <widget class="QStatusBar" name="statusbar"/>
+  <widget class="QToolBar" name="toolBar">
+   <property name="windowTitle">
+    <string>toolBar</string>
+   </property>
+   <attribute name="toolBarArea">
+    <enum>TopToolBarArea</enum>
+   </attribute>
+   <attribute name="toolBarBreak">
+    <bool>false</bool>
+   </attribute>
+  </widget>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>
